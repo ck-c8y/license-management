@@ -15,9 +15,8 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular/build:application",
+          "builder": "@c8y/devkit:build",
           "options": {
-            "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -27,7 +26,18 @@
               }
             ],
             "styles": [
+              "@c8y/style/main.less",
               "src/styles.scss"
+            ],
+            "aot": false,
+            "main": "src/main.ts",
+            "buildOptimizer": false,
+            "outputPath": "dist/license-management",
+            "allowedCommonJsDependencies": [
+              "regenerator-runtime/runtime",
+              "@cordobo/qrcode",
+              "zone.js/dist/zone",
+              "chroma-js"
             ]
           },
           "configurations": {
@@ -44,7 +54,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "buildOptimizer": false
             },
             "development": {
               "optimization": false,
@@ -55,7 +66,7 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular/build:dev-server",
+          "builder": "@c8y/devkit:dev-server",
           "configurations": {
             "production": {
               "buildTarget": "license-management:build:production"
@@ -67,7 +78,7 @@
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
+          "builder": "@c8y/devkit:extract-i18n"
         },
         "test": {
           "builder": "@angular/build:karma",
@@ -84,6 +95,21 @@
               "src/styles.scss"
             ]
           }
+        },
+        "deploy": {
+          "builder": "@c8y/devkit:deploy",
+          "configurations": {
+            "production": {
+              "buildTarget": "license-management:build:production"
+            },
+            "development": {
+              "buildTarget": "license-management:build:development"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "compile-i18n": {
+          "builder": "@c8y/devkit:compile-i18n"
         }
       }
     }
